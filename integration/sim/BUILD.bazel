@@ -1,5 +1,5 @@
-load("@rules_vhdl//vhdl:defs.bzl", "vhdl_library")
 load("@rules_ghdl//ghdl:defs.bzl", "ghdl_analyze", "ghdl_test")
+load("@rules_vhdl//vhdl:defs.bzl", "vhdl_library")
 
 vhdl_library(
     name = "sim_src",
@@ -20,10 +20,11 @@ ghdl_test(
     srcs = [
         "clkgen_test.vhdl",
     ],
+    entities = [
+        "tb",
+        "config_tb2",
+    ],
     deps = [
         ":sim",
     ],
-    entities = [
-        "tb", "config_tb2",
-    ]
 )

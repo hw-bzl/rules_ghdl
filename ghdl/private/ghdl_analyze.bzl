@@ -1,12 +1,14 @@
-load(":utils.bzl", "get_ghdl_vhdl_libs_and_prefix")
-load(":providers.bzl", "GhdlLibraryInfo")
+"""Implementation of the `ghdl_analyze` rule."""
+
 load("@rules_vhdl//vhdl:defs.bzl", "VhdlInfo")
+load(":providers.bzl", "GhdlLibraryInfo")
 load(":toolchain.bzl", "GHDL_TOOLCHAIN_TYPE", "VHDL_STANDARD_DEFAULT")
+load(":utils.bzl", "get_ghdl_vhdl_libs_and_prefix")
 
 def _ghdl_analyze_impl(ctx):
     ghdl_info = ctx.toolchains[GHDL_TOOLCHAIN_TYPE].ghdl_info
     analyzer = ghdl_info.analyzer.files.to_list()[0]
-    
+
     # Resolve library target
     vhdl_info = ctx.attr.library[VhdlInfo]
     library_name = vhdl_info.library
@@ -15,10 +17,10 @@ def _ghdl_analyze_impl(ctx):
     active_libs, prefix_dir = get_ghdl_vhdl_libs_and_prefix(ghdl_info, std)
 
     output_dir = ctx.actions.declare_directory("{}_obj".format(ctx.attr.name))
-    
+
     # Local sources from the vhdl_library
     srcs = vhdl_info.srcs.to_list()
-        
+
     all_libraries = []
     libargs = []
     deps_files = []
@@ -29,7 +31,7 @@ def _ghdl_analyze_impl(ctx):
         transitive_src_depsets.append(ghdl_lib_info.transitive_sources)
         for name, path in ghdl_lib_info.libraries:
             if name not in seen:
-                libargs += ["-P" + path.path]
+                libargs.append("-P" + path.path)
                 seen.append(name)
                 deps_files.append(path)
                 all_libraries.append((name, path))
@@ -58,9 +60,9 @@ def _ghdl_analyze_impl(ctx):
         std = std,
         libargs = " ".join(libargs),
         rule_args = " ".join(ctx.attr.args),
-        files = " ".join([f.path for f in srcs])
+        files = " ".join([f.path for f in srcs]),
     )
-    
+
     ctx.actions.run_shell(
         outputs = [output_dir],
         inputs = deps_files + active_libs + all_transitive_sources.to_list(),
@@ -72,7 +74,7 @@ def _ghdl_analyze_impl(ctx):
         },
         progress_message = "GHDL Library Analyze: {}".format(library_name),
     )
-    
+
     return [
         GhdlLibraryInfo(
             libraries = [(library_name, output_dir)] + all_libraries,
@@ -83,28 +85,28 @@ def _ghdl_analyze_impl(ctx):
         DefaultInfo(
             files = depset([output_dir]),
             runfiles = ctx.runfiles(files = [output_dir]),
-        )
+        ),
     ]
 
 ghdl_analyze = rule(
     implementation = _ghdl_analyze_impl,
     doc = "Analyzes a vhdl_library target to produce a GHDL library object directory.",
     attrs = {
-        "library": attr.label(
-            providers = [VhdlInfo],
-            mandatory = True,
-            doc = "The vhdl_library target to compile/analyze.",
+        "args": attr.string_list(
+            doc = "Additional arguments to pass to GHDL.",
         ),
         "deps": attr.label_list(
             providers = [GhdlLibraryInfo],
             doc = "A list of other compiled ghdl_analyze targets that this library depends on.",
         ),
+        "library": attr.label(
+            providers = [VhdlInfo],
+            mandatory = True,
+            doc = "The vhdl_library target to compile/analyze.",
+        ),
         "standard": attr.string(
             default = "",
             doc = "The VHDL standard to use for compilation (e.g., '08', '19'). If empty, defaults to the standard specified in the library, or '08'.",
-        ),
-        "args": attr.string_list(
-            doc = "Additional arguments to pass to GHDL.",
         ),
     },
     toolchains = [

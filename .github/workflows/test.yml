@@ -11,6 +11,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  buildifier:
+    runs-on: ubuntu-latest
+    env:
+      # Keep in sync with `buildifier_prebuilt` in MODULE.bazel.
+      BUILDIFIER_VERSION: v8.5.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install buildifier
+        run: |
+          sudo wget "https://github.com/bazelbuild/buildtools/releases/download/${BUILDIFIER_VERSION}/buildifier-linux-amd64" -O /usr/local/bin/buildifier
+          sudo chmod +x /usr/local/bin/buildifier
+      - name: Check formatting
+        run: buildifier -lint=warn -mode=check -warnings=all -r .
+
   test:
     runs-on: ubuntu-latest
     steps:

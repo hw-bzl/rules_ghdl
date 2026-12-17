@@ -1,6 +1,6 @@
-load("@rules_vhdl//vhdl:defs.bzl", "vhdl_library")
 load("@rules_ghdl//ghdl:defs.bzl", "ghdl_analyze", "ghdl_verilog")
 load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("@rules_vhdl//vhdl:defs.bzl", "vhdl_library")
 
 vhdl_library(
     name = "lib_src",
@@ -10,25 +10,25 @@ vhdl_library(
 
 ghdl_analyze(
     name = "lib",
-    library = ":lib_src",
     args = ["--ieee=synopsys"],
+    library = ":lib_src",
 )
 
 ghdl_verilog(
     name = "verilog",
+    args = ["--ieee=synopsys"],
     lib = ":lib",
     unit = "my_module",
-    args = ["--ieee=synopsys"],
 )
 
 genrule(
     name = "file",
     srcs = [],
     outs = ["file.txt"],
-    cmd = "echo hello > $@"
+    cmd = "echo hello > $@",
 )
 
 sh_test(
     name = "test",
-    srcs = [ "test.sh", ],
+    srcs = ["test.sh"],
 )
