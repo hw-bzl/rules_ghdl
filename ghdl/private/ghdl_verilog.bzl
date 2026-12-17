@@ -48,7 +48,7 @@ def _ghdl_verilog_impl(ctx):
         inputs = inputs + libraries + active_libs,
         outputs = outputs,
         tools = [analyzer],
-        mnemonic = "GHDLSYNTH",
+        mnemonic = "GhdlSynth",
         env = {
             "GHDL_PREFIX": prefix_dir,
         },

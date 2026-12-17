@@ -65,6 +65,7 @@ def _ghdl_analyze_impl(ctx):
         outputs = [output_dir],
         inputs = deps_files + active_libs + all_transitive_sources.to_list(),
         tools = [analyzer],
+        mnemonic = "GhdlAnalyze",
         command = cmd,
         env = {
             "GHDL_PREFIX": prefix_dir,

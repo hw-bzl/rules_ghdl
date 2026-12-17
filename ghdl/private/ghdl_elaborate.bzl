@@ -50,6 +50,7 @@ def _ghdl_elaborate_impl(ctx):
         outputs = [out_dir],
         inputs = [ghdl_lib_info.library_dir] + deps_paths + active_libs + ghdl_lib_info.transitive_sources.to_list(),
         tools = [analyzer],
+        mnemonic = "GhdlElaborate",
         command = cmd,
         env = {
             "GHDL_PREFIX": prefix_dir,
