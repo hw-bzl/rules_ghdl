@@ -19,12 +19,12 @@ Defines a GHDL VHDL test target.
 
 | Name  | Description | Default Value |
 | :------------- | :------------- | :------------- |
-| <a id="ghdl_test-name"></a>name |  <p align="center"> - </p>   |  none |
-| <a id="ghdl_test-srcs"></a>srcs |  <p align="center"> - </p>   |  none |
-| <a id="ghdl_test-deps"></a>deps |  <p align="center"> - </p>   |  `[]` |
-| <a id="ghdl_test-standard"></a>standard |  <p align="center"> - </p>   |  `"08"` |
-| <a id="ghdl_test-args"></a>args |  <p align="center"> - </p>   |  `[]` |
-| <a id="ghdl_test-entity"></a>entity |  <p align="center"> - </p>   |  `None` |
-| <a id="ghdl_test-entities"></a>entities |  <p align="center"> - </p>   |  `[]` |
+| <a id="ghdl_test-name"></a>name |  The name of the `test_suite` wrapping one test per entity.   |  none |
+| <a id="ghdl_test-srcs"></a>srcs |  The VHDL sources to analyze.   |  none |
+| <a id="ghdl_test-deps"></a>deps |  `ghdl_analyze` libraries the sources depend on.   |  `[]` |
+| <a id="ghdl_test-standard"></a>standard |  The VHDL standard string (e.g. '08').   |  `"08"` |
+| <a id="ghdl_test-args"></a>args |  Extra arguments passed to GHDL when running each entity.   |  `[]` |
+| <a id="ghdl_test-entity"></a>entity |  A single entity to elaborate and run.   |  `None` |
+| <a id="ghdl_test-entities"></a>entities |  Additional entities to elaborate and run.   |  `[]` |
 
 

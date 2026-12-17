@@ -1,6 +1,8 @@
-load(":utils.bzl", "get_ghdl_vhdl_libs_and_prefix")
-load(":providers.bzl", "GhdlLibraryInfo", "GhdlElaborateInfo")
+"""Implementation of the `ghdl_elaborate` rule."""
+
+load(":providers.bzl", "GhdlElaborateInfo", "GhdlLibraryInfo")
 load(":toolchain.bzl", "GHDL_TOOLCHAIN_TYPE", "VHDL_STANDARD_DEFAULT")
+load(":utils.bzl", "get_ghdl_vhdl_libs_and_prefix")
 
 def _ghdl_elaborate_impl(ctx):
     ghdl_info = ctx.toolchains[GHDL_TOOLCHAIN_TYPE].ghdl_info
@@ -10,7 +12,7 @@ def _ghdl_elaborate_impl(ctx):
     active_libs, prefix_dir = get_ghdl_vhdl_libs_and_prefix(ghdl_info, std)
 
     out_dir = ctx.actions.declare_directory("{}_elab".format(ctx.attr.name))
-    
+
     ghdl_lib_info = ctx.attr.library[GhdlLibraryInfo]
     library_name = ghdl_lib_info.library_name
 
@@ -19,7 +21,7 @@ def _ghdl_elaborate_impl(ctx):
     all_libraries = ghdl_lib_info.libraries
     for name, path in all_libraries:
         if name != library_name:
-            libargs += ["-P" + path.path]
+            libargs.append("-P" + path.path)
             deps_paths.append(path)
 
     cmd = """
@@ -50,6 +52,7 @@ def _ghdl_elaborate_impl(ctx):
         outputs = [out_dir],
         inputs = [ghdl_lib_info.library_dir] + deps_paths + active_libs + ghdl_lib_info.transitive_sources.to_list(),
         tools = [analyzer],
+        mnemonic = "GhdlElaborate",
         command = cmd,
         env = {
             "GHDL_PREFIX": prefix_dir,
@@ -62,7 +65,7 @@ def _ghdl_elaborate_impl(ctx):
 
     return [
         GhdlLibraryInfo(
-            libraries = [(library_name, out_dir)] + [l for l in all_libraries if l[0] != library_name],
+            libraries = [(library_name, out_dir)] + [lib for lib in all_libraries if lib[0] != library_name],
             library_name = library_name,
             library_dir = out_dir,
             transitive_sources = ghdl_lib_info.transitive_sources,
@@ -71,7 +74,7 @@ def _ghdl_elaborate_impl(ctx):
         DefaultInfo(
             files = depset([out_dir]),
             runfiles = runfiles,
-        )
+        ),
     ]
 
 ghdl_elaborate = rule(

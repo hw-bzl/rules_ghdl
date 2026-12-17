@@ -1,3 +1,5 @@
+"""Helpers shared by the GHDL rules."""
+
 def get_single_file_from(target):
     """
     Retrieves the single file associated with a target.

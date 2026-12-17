@@ -28,7 +28,7 @@ Provides information about an elaborated VHDL entity.
 <pre>
 load("@rules_ghdl//ghdl:ghdl_info.bzl", "GhdlLibraryInfo")
 
-GhdlLibraryInfo(<a href="#GhdlLibraryInfo-libraries">libraries</a>, <a href="#GhdlLibraryInfo-library_name">library_name</a>, <a href="#GhdlLibraryInfo-library_dir">library_dir</a>, <a href="#GhdlLibraryInfo-transitive_sources">transitive_sources</a>)
+GhdlLibraryInfo(<a href="#GhdlLibraryInfo-libraries">libraries</a>, <a href="#GhdlLibraryInfo-library_dir">library_dir</a>, <a href="#GhdlLibraryInfo-library_name">library_name</a>, <a href="#GhdlLibraryInfo-transitive_sources">transitive_sources</a>)
 </pre>
 
 Contains the information about the binary files in a compiled GHDL library.
@@ -38,8 +38,8 @@ Contains the information about the binary files in a compiled GHDL library.
 | Name  | Description |
 | :------------- | :------------- |
 | <a id="GhdlLibraryInfo-libraries"></a>libraries |  List[(string, File)]: A mapping from a library name to its directory location. Contains both this library and its dependencies, ensuring no duplicate keys.    |
-| <a id="GhdlLibraryInfo-library_name"></a>library_name |  string: The name of the library (e.g., `ieee`, `work`).    |
 | <a id="GhdlLibraryInfo-library_dir"></a>library_dir |  File: The container directory where the library is located.    |
+| <a id="GhdlLibraryInfo-library_name"></a>library_name |  string: The name of the library (e.g., `ieee`, `work`).    |
 | <a id="GhdlLibraryInfo-transitive_sources"></a>transitive_sources |  depset[File]: All transitive VHDL source files of this library and its dependencies.    |
 
 
