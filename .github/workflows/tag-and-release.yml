@@ -98,4 +98,5 @@ jobs:
     uses: ./.github/workflows/publish-bcr.yml
     with:
       tag_name: ${{ needs.tag.outputs.tag_name }}
-    secrets: inherit
+    secrets:
+      BCR_PUBLISH_TOKEN: ${{ secrets.BCR_PUBLISH_TOKEN }}
